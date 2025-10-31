@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GreenTrack</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f8f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem 3rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h1 { color: #2e7d32; margin-bottom: 1.5rem; }
+        input { width: 100%; padding: 0.6rem; margin: 0.5rem 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { background-color: #2e7d32; color: white; border: none; padding: 0.7rem; width: 100%; border-radius: 6px; cursor: pointer; margin-top: 1rem; }
+        button:hover { background-color: #1b5e20; }
+        .signup-link {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #2e7d32;
+            text-decoration: none;
+        }
+        .signup-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Login</button>
+        </form>
+        <a href="{% url 'signup' %}" class="signup-link">Don't have an account? Sign up</a>
+    </div>
+</body>
+</html>

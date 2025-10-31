@@ -1,0 +1,7 @@
+version: 0.0
+Resources:
+  - TargetService:
+      Type: AWS::ElasticBeanstalk::Environment
+      Properties:
+        ApplicationName: "ak-cpp-ebs-01"
+        EnvironmentName: "Ak-cpp-ebs-01-env"
